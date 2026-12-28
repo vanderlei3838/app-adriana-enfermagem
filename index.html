@@ -5,16 +5,16 @@
 <meta name="theme-color" content="#5b2150">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7fb;color:#35142d;padding-bottom:92px}
-header{background:linear-gradient(145deg,#3d1236,#7b2d68 55%,#c86aa5);color:#fff;padding:26px 18px 34px;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
-header:after{content:"✿ ✿ ✿";position:absolute;right:14px;top:12px;font-size:42px;opacity:.28;letter-spacing:8px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#ffe4f3,#fff7e6 45%,#e8ffe9);color:#35142d;padding-bottom:92px}
+header{background:linear-gradient(135deg,#ff2e93,#8b1e9e 45%,#00a86b 110%);color:#fff;padding:26px 18px 34px;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+header:after{content:"✿ ❀ ✿ ❀ ✿";position:absolute;right:14px;top:12px;font-size:64px;opacity:.45;color:#ffe45e;letter-spacing:8px}
 .hero{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
-.avatar{width:108px;height:108px;border-radius:50%;object-fit:cover;object-position:center 18%;border:4px solid #f6c453;box-shadow:0 10px 28px #0006}
-h1{margin:0;font-size:30px;line-height:1.05}.sub{opacity:.92;margin-top:7px;line-height:1.35}
-.badge{display:inline-block;background:#f6c453;color:#3d1236;font-weight:800;padding:6px 11px;border-radius:999px;margin-top:10px;font-size:13px}
+.avatar{width:176px;height:176px;flex:0 0 176px;border-radius:50%;object-fit:cover;object-position:center 18%;border:6px solid #ffe45e;outline:5px solid #ff2e93;box-shadow:0 10px 28px #0006}
+h1{margin:0;font-size:38px;text-shadow:0 3px 12px #0008;line-height:1.05}.sub{opacity:.92;margin-top:7px;line-height:1.35}
+.badge{display:inline-block;background:#ffe45e;color:#3d1236;font-weight:800;padding:6px 11px;border-radius:999px;margin-top:10px;font-size:13px}
 main{max-width:760px;margin:auto;padding:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border:1px solid #f0d4e6;border-radius:22px;padding:17px;box-shadow:0 6px 22px #7b2d6814}
-.card button,.btn{background:linear-gradient(135deg,#7b2d68,#c86aa5);color:#fff;border:0;border-radius:15px;padding:13px 16px;font-weight:800;font-size:16px;width:100%;cursor:pointer}
+.card button,.btn{background:linear-gradient(135deg,#ff2e93,#8b1e9e);color:#fff;border:0;border-radius:15px;padding:13px 16px;font-weight:800;font-size:16px;width:100%;cursor:pointer}
 .btn.gold{background:linear-gradient(135deg,#b8860b,#f6c453);color:#35142d}.btn.light{background:#fbeaf4;color:#7b2d68}
 h2{font-size:25px;margin:8px 0 14px}h3{margin:0 0 8px;color:#6d245b}p,li{line-height:1.55}
 input,textarea,select{width:100%;padding:14px;border:1.5px solid #e5bcd6;border-radius:14px;font-size:16px;margin:6px 0 12px;background:#fff}
@@ -25,14 +25,15 @@ details{background:#fff;border:1px solid #f0d4e6;border-radius:18px;padding:15px
 .row{display:flex;gap:10px}.row>*{flex:1}.small{font-size:14px;opacity:.8}.item{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #f0d4e6;border-radius:16px;padding:13px;margin:9px 0}
 .del{background:#ffe1e1;color:#8b1230;border:0;border-radius:10px;padding:8px 11px;font-weight:800}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #efd2e4;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
-nav button{border:0;background:none;font-size:11px;font-weight:800;color:#7b2d68;padding:7px 2px;border-radius:12px}nav button.on{background:#fbeaf4}
+nav button{border:0;background:none;font-size:11px;font-weight:800;color:#7b2d68;padding:7px 2px;border-radius:12px}nav button.on{background:#ffe45e;color:#5b0050}
 section{display:none}section.on{display:block}.warn{background:#fff3cf;border-left:6px solid #f6c453;padding:13px;border-radius:12px}
 .option{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:14px;border:1.5px solid #e5bcd6;background:#fff;font-size:16px}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center}.avatar{width:210px;height:210px;flex-basis:210px}h1{font-size:42px}}
 </style></head><body>
 <header><div class="hero"><img class="avatar" src="adriana.jpg" alt="Adriana">
 <div><h1>Adriana<br>Enfermagem</h1><div class="sub">Seu manual pessoal de estudos e cuidados, feito com flores e orquídeas para você.</div>
 <span class="badge">Estudante de enfermagem · Encarregada da Raiar</span></div></div></header>
-<main>
+<div style="text-align:center;font-size:34px;padding:10px;background:linear-gradient(90deg,#ff2e93,#ffe45e,#00c853,#8b1e9e);color:#fff;letter-spacing:10px">✿ ❀ ✿ ❀ ✿ ❀ ✿</div><main>
 <section id="inicio" class="on">
 <h2>Olá, Adriana ✿</h2>
 <div class="grid">
