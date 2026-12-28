@@ -24,10 +24,17 @@ details{background:#fff;border:1px solid #f0d4e6;border-radius:18px;padding:15px
 .flash{min-height:210px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:800;background:linear-gradient(145deg,#fff,#fbeaf4);border:2px solid #e5bcd6;border-radius:26px;padding:24px;cursor:pointer}
 .row{display:flex;gap:10px}.row>*{flex:1}.small{font-size:14px;opacity:.8}.item{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #f0d4e6;border-radius:16px;padding:13px;margin:9px 0}
 .del{background:#ffe1e1;color:#8b1230;border:0;border-radius:10px;padding:8px 11px;font-weight:800}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #efd2e4;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #efd2e4;display:grid;grid-template-columns:repeat(7,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
 nav button{border:0;background:none;font-size:11px;font-weight:800;color:#7b2d68;padding:7px 2px;border-radius:12px}nav button.on{background:#ffe45e;color:#5b0050}
 section{display:none}section.on{display:block}.warn{background:#fff3cf;border-left:6px solid #f6c453;padding:13px;border-radius:12px}
 .option{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:14px;border:1.5px solid #e5bcd6;background:#fff;font-size:16px}
+#arena{position:relative;height:430px;overflow:hidden;border-radius:28px;border:4px solid #ff2e93;background:linear-gradient(180deg,#8ee7ff,#ffe4f3 55%,#b9ffb9);touch-action:none}
+#arena:before{content:"✿ ❀ 🌸 ❀ ✿";position:absolute;top:8px;left:0;right:0;text-align:center;font-size:28px;opacity:.65}
+#jogadora{position:absolute;bottom:12px;left:50%;width:92px;height:92px;border-radius:50%;object-fit:cover;border:5px solid #ffe45e;box-shadow:0 8px 22px #0006;transform:translateX(-50%);z-index:3;transition:left .08s}
+.itemJogo{position:absolute;font-size:42px;z-index:2;filter:drop-shadow(0 4px 5px #0005)}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.hud div{background:#fff;border:2px solid #ff9ed2;border-radius:16px;padding:10px;text-align:center;font-weight:900}
+.controles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.controles button{padding:18px 8px;font-size:22px}
+.fala{background:#fff;border:3px solid #8b1e9e;border-radius:20px;padding:14px;font-weight:800;margin:12px 0}
 @media(max-width:560px){.hero{flex-direction:column;text-align:center}.avatar{width:210px;height:210px;flex-basis:210px}h1{font-size:42px}}
 </style></head><body>
 <header><div class="hero"><img class="avatar" src="avatar-adriana.jpg" alt="Adriana">
@@ -40,6 +47,7 @@ section{display:none}section.on{display:block}.warn{background:#fff3cf;border-le
 <div class="card"><h3>Manual</h3><p>Sinais vitais, vias, curativos, emergência e anotações.</p><button onclick="go('manual')">Abrir manual</button></div>
 <div class="card"><h3>Calculadora</h3><p>Gotejamento, dose e IMC com conferência.</p><button onclick="go('calc')">Calcular</button></div>
 <div class="card"><h3>Estudos</h3><p>Flashcards e quiz para revisar.</p><button onclick="go('estudos')">Estudar</button></div>
+<div class="card"><h3>🎮 Jogo do Plantão</h3><p>Cuide dos pacientes, pegue orquídeas e corações e avance de fase.</p><button onclick="go('jogo')">Jogar agora</button></div>
 <div class="card"><h3>Agenda e notas</h3><p>Aulas, plantões, provas e anotações salvas no celular.</p><button onclick="go('agenda')">Abrir agenda</button></div>
 </div>
 <div class="card" style="margin-top:14px"><h3>Instalar no celular</h3><p>Toque em instalar para deixar o app na tela inicial. Se o botão não aparecer, use o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.</p><button class="btn gold" id="install">Instalar aplicativo</button></div>
@@ -125,12 +133,22 @@ section{display:none}section.on{display:block}.warn{background:#fff3cf;border-le
 <button class="btn" onclick="addNota()">Salvar nota</button><div id="listaNotas"></div>
 <p class="small">Agenda e notas ficam salvas neste celular/navegador.</p></section>
 </main>
+<section id="jogo"><h2>🎮 Jogo do Plantão da Adriana</h2>
+<div class="fala" id="falaJogo">Oi, eu sou a Adriana! Arraste o dedo na tela ou use os botões para me mover. Pegue orquídeas 🌸 e corações ❤️, desvie dos germes 🦠 e cuide dos pacientes.</div>
+<div class="hud"><div>Fase<br><span id="hudFase">1</span></div><div>Pontos<br><span id="hudPontos">0</span></div><div>Vidas<br><span id="hudVidas">❤️❤️❤️</span></div><div>Tempo<br><span id="hudTempo">45</span>s</div></div>
+<div class="card" id="pacienteCard"><h3 id="pacienteTitulo">Paciente aguardando</h3><p id="pacienteTexto">Aperte começar o plantão.</p><div id="cuidados"></div></div>
+<div id="arena"><img id="jogadora" src="avatar-adriana.jpg" alt="Avatar da Adriana"></div>
+<div class="controles"><button class="btn" onpointerdown="moverJogo(-1)">◀ Mover</button><button class="btn gold" id="btnJogo" onclick="iniciarJogo()">▶ Começar</button><button class="btn" onpointerdown="moverJogo(1)">Mover ▶</button></div>
+<div class="row" style="margin-top:10px"><button class="btn light" onclick="pausarJogo()">⏸ Pausar</button><button class="btn light" onclick="reiniciarJogo()">↻ Reiniciar</button></div>
+<div class="card" style="margin-top:14px"><h3>Como vencer</h3><p>Fase 1: faça 120 pontos. Fase 2: 260 pontos. Fase 3: 450 pontos. Cuidar certo do paciente vale 40 pontos. Quiz rápido entre as fases vale 30 pontos.</p></div>
+</section>
+
 <nav>
 <button class="on" onclick="go('inicio',this)">Início</button><button onclick="go('manual',this)">Manual</button>
 <button onclick="go('calc',this)">Cálculo</button><button onclick="go('estudos',this)">Estudos</button>
-<button onclick="go('agenda',this)">Agenda</button><button onclick="go('notas',this)">Notas</button></nav>
+<button onclick="go('jogo',this)">🎮 Jogo</button><button onclick="go('agenda',this)">Agenda</button><button onclick="go('notas',this)">Notas</button></nav>
 <script>
-function go(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');else{let i=['inicio','manual','calc','estudos','agenda','notas'].indexOf(id);document.querySelectorAll('nav button')[i].classList.add('on')}scrollTo({top:0,behavior:'smooth'})}
+function go(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');else{let i=['inicio','manual','calc','estudos','jogo','agenda','notas'].indexOf(id);document.querySelectorAll('nav button')[i].classList.add('on')}scrollTo({top:0,behavior:'smooth'})}
 function buscar(q){q=q.toLowerCase();document.querySelectorAll('#temas details').forEach(d=>{d.style.display=d.textContent.toLowerCase().includes(q)?'':'none';if(q)d.open=true})}
 function num(id){return parseFloat(document.getElementById(id).value.replace(',','.'))}
 function gotejamento(){let v=num('vol'),t=num('tempo'),e=document.getElementById('resGota');if(!v||!t){e.innerHTML='<div class="result">Preencha volume e tempo.</div>';return}let macro=v/(t*3),micro=v/t;e.innerHTML=`<div class="result">Macrogotas: ${macro.toFixed(1)} gotas/min<br>Microgotas: ${micro.toFixed(1)} microgotas/min</div>`}
@@ -161,5 +179,35 @@ function buscarTopo(q){go('manual');q=q.trim().toLowerCase();if(!q){renderAZ(MAN
 listarAgenda();listarNotas();
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('Use o menu do navegador: Instalar aplicativo ou Adicionar à tela inicial.')};
+
+// Jogo interativo do plantão
+let jogo={ativo:false,pausado:false,fase:1,pontos:0,vidas:3,tempo:45,x:50,spawn:null,tick:null,meta:120,paciente:0};
+const pacientes=[
+["Dona Rosa está com dor","Avalie localização, intensidade e sinais vitais antes de medicar.",["Avaliar a dor e sinais vitais","Dar qualquer remédio","Ignorar a queixa"],0],
+["Seu João está com febre","Confira a temperatura, hidratação e comunique conforme protocolo.",["Medir temperatura e avaliar","Cobrir com muitos cobertores","Não registrar"],0],
+["Paciente vai fazer curativo","Higiene das mãos e técnica adequada protegem a ferida.",["Higienizar as mãos e usar EPI","Tocar na ferida sem luvas","Reutilizar material"],0],
+["Paciente com falta de ar","Avalie respiração, saturação e acione ajuda rapidamente.",["Avaliar SpO₂ e pedir ajuda","Mandar caminhar","Esperar sem avaliar"],0],
+["Hora da medicação","Confira paciente, medicamento, dose, via, horário e alergia.",["Conferir os certos da medicação","Administrar sem conferir","Trocar a via por conta própria"],0],
+["Paciente com risco de queda","Ambiente seguro, iluminação e auxílio para levantar.",["Acompanhar e deixar campainha perto","Deixar sozinho no escuro","Retirar o apoio"],0]];
+const quizJogo=[["Qual é a FC normal do adulto?",["60 a 100 bpm","30 a 50 bpm","120 a 160 bpm"],0],["SAMU é qual número?",["190","192","193"],1],["Antes do curativo, primeiro passo?",["Higiene das mãos","Perfume","Foto"],0]];
+function hudJogo(){hudFase.textContent=jogo.fase;hudPontos.textContent=jogo.pontos;hudTempo.textContent=jogo.tempo;hudVidas.textContent='❤️'.repeat(Math.max(0,jogo.vidas))||'💔';jogadora.style.left=jogo.x+'%'}
+function fala(t){falaJogo.textContent=t}
+function novoPaciente(){let p=pacientes[jogo.paciente%pacientes.length];pacienteTitulo.textContent='🛏️ '+p[0];pacienteTexto.textContent=p[1];cuidados.innerHTML=p[2].map((o,i)=>`<button class="option" onclick="cuidar(${i})">${o}</button>`).join('')}
+function cuidar(i){if(!jogo.ativo||jogo.pausado)return;let p=pacientes[jogo.paciente%pacientes.length];if(i===p[3]){jogo.pontos+=40;fala('Muito bem! Paciente cuidado com carinho. +40 pontos 🌸')}else{jogo.vidas--;fala('Ops! Esse cuidado não é o certo. Pense na segurança do paciente.')}jogo.paciente++;novoPaciente();hudJogo();checarJogo()}
+function moverJogo(d){jogo.x=Math.max(10,Math.min(90,jogo.x+d*9));hudJogo()}
+arena.addEventListener('pointermove',e=>{if(!jogo.ativo)return;let r=arena.getBoundingClientRect();jogo.x=Math.max(10,Math.min(90,(e.clientX-r.left)/r.width*100));hudJogo()});
+arena.addEventListener('pointerdown',e=>{let r=arena.getBoundingClientRect();jogo.x=Math.max(10,Math.min(90,(e.clientX-r.left)/r.width*100));hudJogo()});
+function cairItem(){if(!jogo.ativo||jogo.pausado)return;let tipos=['🌸','❤️','🌺','💛','🦠','💔'];let tipo=tipos[Math.floor(Math.random()*tipos.length)];let el=document.createElement('div');el.className='itemJogo';el.textContent=tipo;el.style.left=(5+Math.random()*88)+'%';el.style.top='-50px';arena.appendChild(el);let y=-50;let vel=3+jogo.fase+Math.random()*2;let int=setInterval(()=>{if(!jogo.ativo){clearInterval(int);el.remove();return}if(jogo.pausado)return;y+=vel;el.style.top=y+'px';let ex=parseFloat(el.style.left);if(y>320&&y<390&&Math.abs(ex-jogo.x)<13){clearInterval(int);el.remove();if(tipo==='🦠'||tipo==='💔'){jogo.vidas--;fala('Ai! Pegou um germe. Perdeu uma vida.')}else{jogo.pontos+=tipo==='💛'?25:15;fala(tipo==='🌸'||tipo==='🌺'?'Orquídea linda! +15 pontos 🌸':'Coração de cuidado! + pontos ❤️')}hudJogo();checarJogo()}else if(y>440){clearInterval(int);el.remove()}},30)}
+function iniciarJogo(){if(jogo.ativo&&jogo.pausado){jogo.pausado=false;btnJogo.textContent='▶ Jogando';return}if(jogo.ativo)return;jogo.ativo=true;jogo.pausado=false;btnJogo.textContent='▶ Jogando';novoPaciente();fala('Plantão fase '+jogo.fase+' começou! Cuide dos pacientes e pegue as orquídeas!');jogo.spawn=setInterval(cairItem,750-jogo.fase*90);jogo.tick=setInterval(()=>{if(jogo.pausado)return;jogo.tempo--;hudJogo();if(jogo.tempo<=0)checarJogo(true)},1000);hudJogo()}
+function pararTimers(){clearInterval(jogo.spawn);clearInterval(jogo.tick);document.querySelectorAll('.itemJogo').forEach(e=>e.remove())}
+function pausarJogo(){if(!jogo.ativo)return;jogo.pausado=!jogo.pausado;btnJogo.textContent=jogo.pausado?'▶ Continuar':'▶ Jogando';fala(jogo.pausado?'Plantão pausado. Respire, Adriana 🌸':'Voltamos ao plantão!')}
+function reiniciarJogo(){pararTimers();jogo={ativo:false,pausado:false,fase:1,pontos:0,vidas:3,tempo:45,x:50,spawn:null,tick:null,meta:120,paciente:0};btnJogo.textContent='▶ Começar';pacienteTitulo.textContent='Paciente aguardando';pacienteTexto.textContent='Aperte começar o plantão.';cuidados.innerHTML='';fala('Oi, eu sou a Adriana! Vamos cuidar dos pacientes e pegar orquídeas?');hudJogo()}
+function quizRapido(){let q=quizJogo[jogo.fase-1]||quizJogo[0];pacienteTitulo.textContent='⚡ Quiz rápido da fase';pacienteTexto.textContent=q[0];cuidados.innerHTML=q[1].map((o,i)=>`<button class="option" onclick="responderQuizJogo(${i})">${o}</button>`).join('')}
+function responderQuizJogo(i){let q=quizJogo[jogo.fase-2]||quizJogo[0];if(i===q[2]){jogo.pontos+=30;fala('Quiz certo! +30 pontos. Próxima fase liberada 🌸')}else fala('Quiz não foi dessa vez, mas a próxima fase está liberada.');jogo.tempo=45;jogo.meta=jogo.fase===2?260:450;btnJogo.textContent='▶ Começar fase '+jogo.fase;hudJogo()}
+function checarJogo(fimTempo){if(jogo.vidas<=0){jogo.ativo=false;pararTimers();btnJogo.textContent='↻ Jogar de novo';btnJogo.onclick=()=>{reiniciarJogo();iniciarJogo()};fala('Fim do plantão. Você fez '+jogo.pontos+' pontos. Tente de novo, Adriana!');return}
+if(jogo.pontos>=jogo.meta){jogo.ativo=false;pararTimers();if(jogo.fase>=3){btnJogo.textContent='🏆 Você venceu!';fala('Parabéns, Adriana! Você venceu o plantão com '+jogo.pontos+' pontos e um jardim de orquídeas 🌸🏆')}else{jogo.fase++;jogo.vidas=Math.min(5,jogo.vidas+1);btnJogo.textContent='⚡ Quiz rápido';btnJogo.onclick=()=>{quizRapido();btnJogo.onclick=iniciarJogo};fala('Fase completa! Ganhe vida extra e responda o quiz rápido.')}hudJogo();return}
+if(fimTempo){jogo.ativo=false;pararTimers();btnJogo.textContent='↻ Tentar de novo';btnJogo.onclick=()=>{reiniciarJogo();iniciarJogo()};fala('O tempo acabou com '+jogo.pontos+' pontos. Meta era '+jogo.meta+'. Tente de novo!')}}
+hudJogo();
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
