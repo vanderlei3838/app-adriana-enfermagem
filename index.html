@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>App Adriana Enfermagem</title>
+<meta name="theme-color" content="#5b2150">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7fb;color:#35142d;padding-bottom:92px}
+header{background:linear-gradient(145deg,#3d1236,#7b2d68 55%,#c86aa5);color:#fff;padding:26px 18px 34px;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+header:after{content:"✿ ✿ ✿";position:absolute;right:14px;top:12px;font-size:42px;opacity:.28;letter-spacing:8px}
+.hero{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.avatar{width:108px;height:108px;border-radius:50%;object-fit:cover;object-position:center 18%;border:4px solid #f6c453;box-shadow:0 10px 28px #0006}
+h1{margin:0;font-size:30px;line-height:1.05}.sub{opacity:.92;margin-top:7px;line-height:1.35}
+.badge{display:inline-block;background:#f6c453;color:#3d1236;font-weight:800;padding:6px 11px;border-radius:999px;margin-top:10px;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border:1px solid #f0d4e6;border-radius:22px;padding:17px;box-shadow:0 6px 22px #7b2d6814}
+.card button,.btn{background:linear-gradient(135deg,#7b2d68,#c86aa5);color:#fff;border:0;border-radius:15px;padding:13px 16px;font-weight:800;font-size:16px;width:100%;cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,#b8860b,#f6c453);color:#35142d}.btn.light{background:#fbeaf4;color:#7b2d68}
+h2{font-size:25px;margin:8px 0 14px}h3{margin:0 0 8px;color:#6d245b}p,li{line-height:1.55}
+input,textarea,select{width:100%;padding:14px;border:1.5px solid #e5bcd6;border-radius:14px;font-size:16px;margin:6px 0 12px;background:#fff}
+label{font-weight:700}.result{background:#fff3cf;border:1px solid #f6c453;padding:15px;border-radius:16px;font-weight:800;margin-top:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #f0d4e6;text-align:left}
+details{background:#fff;border:1px solid #f0d4e6;border-radius:18px;padding:15px;margin:11px 0}summary{font-weight:900;color:#6d245b;font-size:18px;cursor:pointer}
+.flash{min-height:210px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:800;background:linear-gradient(145deg,#fff,#fbeaf4);border:2px solid #e5bcd6;border-radius:26px;padding:24px;cursor:pointer}
+.row{display:flex;gap:10px}.row>*{flex:1}.small{font-size:14px;opacity:.8}.item{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #f0d4e6;border-radius:16px;padding:13px;margin:9px 0}
+.del{background:#ffe1e1;color:#8b1230;border:0;border-radius:10px;padding:8px 11px;font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #efd2e4;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{border:0;background:none;font-size:11px;font-weight:800;color:#7b2d68;padding:7px 2px;border-radius:12px}nav button.on{background:#fbeaf4}
+section{display:none}section.on{display:block}.warn{background:#fff3cf;border-left:6px solid #f6c453;padding:13px;border-radius:12px}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:14px;border:1.5px solid #e5bcd6;background:#fff;font-size:16px}
+</style></head><body>
+<header><div class="hero"><img class="avatar" src="adriana.jpg" alt="Adriana">
+<div><h1>Adriana<br>Enfermagem</h1><div class="sub">Seu manual pessoal de estudos e cuidados, feito com flores e orquídeas para você.</div>
+<span class="badge">Estudante de enfermagem · Encarregada da Raiar</span></div></div></header>
+<main>
+<section id="inicio" class="on">
+<h2>Olá, Adriana ✿</h2>
+<div class="grid">
+<div class="card"><h3>Manual</h3><p>Sinais vitais, vias, curativos, emergência e anotações.</p><button onclick="go('manual')">Abrir manual</button></div>
+<div class="card"><h3>Calculadora</h3><p>Gotejamento, dose e IMC com conferência.</p><button onclick="go('calc')">Calcular</button></div>
+<div class="card"><h3>Estudos</h3><p>Flashcards e quiz para revisar.</p><button onclick="go('estudos')">Estudar</button></div>
+<div class="card"><h3>Agenda e notas</h3><p>Aulas, plantões, provas e anotações salvas no celular.</p><button onclick="go('agenda')">Abrir agenda</button></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Instalar no celular</h3><p>Toque em instalar para deixar o app na tela inicial. Se o botão não aparecer, use o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.</p><button class="btn gold" id="install">Instalar aplicativo</button></div>
+<p class="warn"><b>Aviso:</b> material de estudo e apoio. Não substitui prescrição, protocolo da instituição nem orientação profissional. Confira sempre paciente, medicamento, dose, via, horário e registro.</p>
+</section>
+
+<section id="manual"><h2>Manual de enfermagem</h2>
+<input id="busca" placeholder="Buscar no manual: pressão, curativo, via..." oninput="buscar(this.value)">
+<div id="temas">
+<details open><summary>Sinais vitais — valores de referência em adultos</summary>
+<table><tr><th>Sinal</th><th>Referência usual</th></tr>
+<tr><td>Pressão arterial</td><td>Normal: abaixo de 120/80 mmHg</td></tr>
+<tr><td>Frequência cardíaca</td><td>60 a 100 bpm</td></tr>
+<tr><td>Frequência respiratória</td><td>12 a 20 irpm</td></tr>
+<tr><td>Temperatura</td><td>36,0 a 37,5 °C</td></tr>
+<tr><td>Saturação de oxigênio</td><td>Em geral 95% a 100% em ar ambiente</td></tr>
+<tr><td>Glicemia de jejum</td><td>70 a 99 mg/dL</td></tr></table>
+<p>Compare com o estado habitual do paciente e com o protocolo. Valor alterado, sintomas ou piora exigem comunicação imediata à equipe responsável.</p></details>
+
+<details><summary>Vias de administração</summary><ul>
+<li><b>VO:</b> via oral.</li><li><b>SL:</b> sublingual.</li><li><b>IM:</b> intramuscular.</li>
+<li><b>SC:</b> subcutânea.</li><li><b>ID:</b> intradérmica.</li><li><b>EV/IV:</b> endovenosa/intravenosa.</li>
+<li><b>Tópica:</b> pele ou mucosa.</li><li><b>Inalatória:</b> vias respiratórias.</li></ul>
+<p>Antes de administrar: confira prescrição, paciente, medicamento, dose, via, horário, validade, alergias e compatibilidade. Registre administração, reação e intercorrências.</p></details>
+
+<details><summary>Higiene das mãos — 5 momentos</summary><ol>
+<li>Antes do contato com o paciente.</li><li>Antes de procedimento asséptico.</li>
+<li>Após risco de exposição a fluidos corporais.</li><li>Após contato com o paciente.</li>
+<li>Após contato com áreas próximas ao paciente.</li></ol>
+<p>Use água e sabão quando houver sujeira visível ou indicação do protocolo; nos demais momentos, preparação alcoólica conforme técnica.</p></details>
+
+<details><summary>Curativos</summary><ul>
+<li>Higienize as mãos e use EPI conforme risco.</li><li>Observe dor, odor, secreção, bordas, pele ao redor e sinais de infecção.</li>
+<li>Limpe do centro para a periferia quando indicado, sem reutilizar gaze no mesmo movimento.</li>
+<li>Escolha cobertura conforme quantidade de exsudato e protocolo.</li>
+<li>Registre aspecto, tamanho quando avaliado, material usado, dor e orientações.</li></ul></details>
+
+<details><summary>Emergência e primeiros socorros</summary><ul>
+<li>Garanta segurança do local e chame ajuda: <b>192 SAMU</b>, <b>193 Bombeiros</b>, <b>190 Polícia</b>.</li>
+<li>Verifique responsividade e respiração.</li><li>Se não responde e não respira normalmente, inicie compressões torácicas conforme treinamento e peça desfibrilador.</li>
+<li>Controle sangramento com compressão direta.</li><li>Não ofereça líquidos a pessoa inconsciente.</li>
+<li>Registre horário, sinais, condutas e evolução.</li></ul></details>
+
+<details><summary>Anotação de enfermagem</summary><p>Registre de forma clara, objetiva, cronológica e sem rasuras: data, hora, estado do paciente, sinais vitais, queixas, procedimentos, medicamentos, intercorrências, comunicação à equipe e resposta do paciente. Assine e identifique-se conforme norma da instituição.</p></details>
+
+<details><summary>Siglas frequentes</summary><table>
+<tr><td>PA</td><td>Pressão arterial</td></tr><tr><td>FC</td><td>Frequência cardíaca</td></tr>
+<tr><td>FR</td><td>Frequência respiratória</td></tr><tr><td>SpO₂</td><td>Saturação periférica de oxigênio</td></tr>
+<tr><td>VO / IM / SC / EV</td><td>Oral / intramuscular / subcutânea / endovenosa</td></tr>
+<tr><td>EPI</td><td>Equipamento de proteção individual</td></tr><tr><td>SSVV</td><td>Sinais vitais</td></tr></table></details>
+</div></section>
+
+<section id="calc"><h2>Calculadora</h2>
+<div class="card"><h3>Gotejamento</h3>
+<label>Volume (mL)</label><input id="vol" type="number" inputmode="decimal" placeholder="Ex.: 500">
+<label>Tempo (horas)</label><input id="tempo" type="number" inputmode="decimal" placeholder="Ex.: 4">
+<button class="btn" onclick="gotejamento()">Calcular gotejamento</button><div id="resGota"></div></div>
+<div class="card" style="margin-top:14px"><h3>Regra de três — dose</h3>
+<label>Tenho disponível</label><input id="tenho" type="number" inputmode="decimal" placeholder="Ex.: 500 mg">
+<label>Isso corresponde a</label><input id="corresponde" type="number" inputmode="decimal" placeholder="Ex.: 5 mL">
+<label>Preciso administrar</label><input id="preciso" type="number" inputmode="decimal" placeholder="Ex.: 250 mg">
+<button class="btn" onclick="dose()">Calcular quantidade</button><div id="resDose"></div></div>
+<div class="card" style="margin-top:14px"><h3>IMC</h3>
+<label>Peso (kg)</label><input id="peso" type="number" inputmode="decimal">
+<label>Altura (m)</label><input id="altura" type="number" inputmode="decimal" placeholder="Ex.: 1,65">
+<button class="btn" onclick="imc()">Calcular IMC</button><div id="resImc"></div></div>
+<p class="warn">Confira o cálculo com outra pessoa ou método quando envolver medicamento. Nunca administre apenas pela calculadora.</p></section>
+
+<section id="estudos"><h2>Estudos</h2>
+<div class="flash" id="flash" onclick="virar()">Toque para ver a resposta</div>
+<p class="small" id="flashInfo"></p>
+<div class="row"><button class="btn light" onclick="mudarFlash(-1)">Anterior</button><button class="btn" onclick="mudarFlash(1)">Próximo</button></div>
+<div class="card" style="margin-top:18px"><h3>Quiz rápido</h3><div id="quiz"></div></div></section>
+
+<section id="agenda"><h2>Agenda</h2>
+<label>Compromisso</label><input id="agTitulo" placeholder="Aula, plantão, prova...">
+<label>Data e hora</label><input id="agData" type="datetime-local">
+<button class="btn" onclick="addAgenda()">Salvar compromisso</button><div id="listaAgenda"></div></section>
+
+<section id="notas"><h2>Notas</h2>
+<label>Título</label><input id="notaTitulo" placeholder="Título da nota">
+<label>Anotação</label><textarea id="notaTexto" rows="6" placeholder="Escreva sua anotação..."></textarea>
+<button class="btn" onclick="addNota()">Salvar nota</button><div id="listaNotas"></div>
+<p class="small">Agenda e notas ficam salvas neste celular/navegador.</p></section>
+</main>
+<nav>
+<button class="on" onclick="go('inicio',this)">Início</button><button onclick="go('manual',this)">Manual</button>
+<button onclick="go('calc',this)">Cálculo</button><button onclick="go('estudos',this)">Estudos</button>
+<button onclick="go('agenda',this)">Agenda</button><button onclick="go('notas',this)">Notas</button></nav>
+<script>
+function go(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');else{let i=['inicio','manual','calc','estudos','agenda','notas'].indexOf(id);document.querySelectorAll('nav button')[i].classList.add('on')}scrollTo({top:0,behavior:'smooth'})}
+function buscar(q){q=q.toLowerCase();document.querySelectorAll('#temas details').forEach(d=>{d.style.display=d.textContent.toLowerCase().includes(q)?'':'none';if(q)d.open=true})}
+function num(id){return parseFloat(document.getElementById(id).value.replace(',','.'))}
+function gotejamento(){let v=num('vol'),t=num('tempo'),e=document.getElementById('resGota');if(!v||!t){e.innerHTML='<div class="result">Preencha volume e tempo.</div>';return}let macro=v/(t*3),micro=v/t;e.innerHTML=`<div class="result">Macrogotas: ${macro.toFixed(1)} gotas/min<br>Microgotas: ${micro.toFixed(1)} microgotas/min</div>`}
+function dose(){let a=num('tenho'),b=num('corresponde'),c=num('preciso'),e=document.getElementById('resDose');if(!a||!b||!c){e.innerHTML='<div class="result">Preencha os três campos.</div>';return}e.innerHTML=`<div class="result">Quantidade calculada: ${(b*c/a).toFixed(2)}</div>`}
+function imc(){let p=num('peso'),a=num('altura'),e=document.getElementById('resImc');if(!p||!a){e.innerHTML='<div class="result">Preencha peso e altura.</div>';return}let v=p/(a*a),c=v<18.5?'Abaixo do peso':v<25?'Peso adequado':v<30?'Sobrepeso':'Obesidade';e.innerHTML=`<div class="result">IMC: ${v.toFixed(1)} — ${c}</div>`}
+const cards=[['Frequência cardíaca normal em adulto?','60 a 100 bpm'],['Frequência respiratória normal em adulto?','12 a 20 irpm'],['O que significa VO?','Via oral'],['O que significa IM?','Intramuscular'],['Primeiro passo diante de emergência?','Garantir segurança e chamar ajuda'],['Quais são os 5 certos essenciais?','Paciente, medicamento, dose, via e horário certos — além de registro e orientação'],['Saturação usual em ar ambiente?','95% a 100%'],['Número do SAMU?','192']];
+let fi=0,verso=false;function mostrarFlash(){document.getElementById('flash').textContent=verso?cards[fi][1]:cards[fi][0];document.getElementById('flashInfo').textContent=`Cartão ${fi+1} de ${cards.length} · toque para virar`}
+function virar(){verso=!verso;mostrarFlash()}function mudarFlash(d){fi=(fi+d+cards.length)%cards.length;verso=false;mostrarFlash()}mostrarFlash();
+const quiz=[['Qual valor está dentro da FC normal adulta?',['45 bpm','80 bpm','130 bpm'],1],['VO significa:',['Via oral','Via ocular','Via óssea'],0],['Antes de procedimento asséptico deve-se:',['Higienizar as mãos','Usar perfume','Retirar o EPI'],0],['SAMU é:',['190','192','193'],1],['SpO₂ usual em ar ambiente:',['80%','88%','97%'],2]];
+let qi=0,pontos=0;function mostrarQuiz(){let e=document.getElementById('quiz');if(qi>=quiz.length){e.innerHTML=`<p><b>Resultado: ${pontos} de ${quiz.length}</b></p><button class="btn" onclick="qi=0;pontos=0;mostrarQuiz()">Refazer quiz</button>`;return}let q=quiz[qi];e.innerHTML=`<p><b>${qi+1}. ${q[0]}</b></p>`+q[1].map((o,i)=>`<button class="option" onclick="responder(${i})">${o}</button>`).join('')}
+function responder(i){if(i===quiz[qi][2])pontos++;qi++;mostrarQuiz()}mostrarQuiz();
+function ler(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}
+function salvar(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function addAgenda(){let t=document.getElementById('agTitulo').value.trim(),d=document.getElementById('agData').value;if(!t)return alert('Escreva o compromisso');let a=ler('adrianaAgenda');a.push({t,d});a.sort((x,y)=>(x.d||'').localeCompare(y.d||''));salvar('adrianaAgenda',a);document.getElementById('agTitulo').value='';listarAgenda()}
+function listarAgenda(){let a=ler('adrianaAgenda');document.getElementById('listaAgenda').innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><b>${x.t}</b><br><span class="small">${x.d?new Date(x.d).toLocaleString('pt-BR'):'Sem data'}</span></div><button class="del" onclick="delAgenda(${i})">Excluir</button></div>`).join(''):'<p>Nenhum compromisso salvo.</p>'}
+function delAgenda(i){let a=ler('adrianaAgenda');a.splice(i,1);salvar('adrianaAgenda',a);listarAgenda()}
+function addNota(){let t=document.getElementById('notaTitulo').value.trim()||'Nota',x=document.getElementById('notaTexto').value.trim();if(!x)return alert('Escreva a anotação');let a=ler('adrianaNotas');a.unshift({t,x});salvar('adrianaNotas',a);document.getElementById('notaTitulo').value='';document.getElementById('notaTexto').value='';listarNotas()}
+function listarNotas(){let a=ler('adrianaNotas');document.getElementById('listaNotas').innerHTML=a.length?a.map((n,i)=>`<div class="item"><div><b>${n.t}</b><p>${n.x}</p></div><button class="del" onclick="delNota(${i})">Excluir</button></div>`).join(''):'<p>Nenhuma nota salva.</p>'}
+function delNota(i){let a=ler('adrianaNotas');a.splice(i,1);salvar('adrianaNotas',a);listarNotas()}
+listarAgenda();listarNotas();
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('Use o menu do navegador: Instalar aplicativo ou Adicionar à tela inicial.')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
