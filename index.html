@@ -50,7 +50,7 @@ section{display:none}section.on{display:block}.warn{background:#fff3cf;border-le
 <div class="card"><h3>Manual</h3><p>Sinais vitais, vias, curativos, emergência e anotações.</p><button onclick="go('manual')">Abrir manual</button></div>
 <div class="card"><h3>Calculadora</h3><p>Gotejamento, dose e IMC com conferência.</p><button onclick="go('calc')">Calcular</button></div>
 <div class="card"><h3>Estudos</h3><p>Flashcards e quiz para revisar.</p><button onclick="go('estudos')">Estudar</button></div>
-<div class="card"><h3>🎮 Jogo da Adriana</h3><p>Plataforma tipo Vigilante: ande, pule, pise nos germes, pegue orquídeas e chegue na bandeira.</p><button onclick="go('jogo')">Jogar agora</button></div>
+<div class="card"><h3>🌸 Jogo das Orquídeas</h3><p>Realista: Adriana cuidando das plantas — regar, sol, podar, adubar e florescer.</p><button onclick="go('jogo')">Jogar agora</button></div>
 <div class="card"><h3>Agenda e notas</h3><p>Aulas, plantões, provas e anotações salvas no celular.</p><button onclick="go('agenda')">Abrir agenda</button></div>
 </div>
 <div class="card" style="margin-top:14px"><h3>Instalar no celular</h3><p>Toque em instalar para deixar o app na tela inicial. Se o botão não aparecer, use o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.</p><button class="btn gold" id="install">Instalar aplicativo</button></div>
@@ -136,17 +136,18 @@ section{display:none}section.on{display:block}.warn{background:#fff3cf;border-le
 <button class="btn" onclick="addNota()">Salvar nota</button><div id="listaNotas"></div>
 <p class="small">Agenda e notas ficam salvas neste celular/navegador.</p></section>
 </main>
-<section id="jogo"><h2>🎮 Jogo da Adriana — Plataforma</h2>
-<div class="fala" id="falaJogo">Oi, eu sou a Adriana! Use ◀ ▶ para andar e PULAR para saltar. Pise nos germes 🦠, bata nos blocos ?, pegue moedas, orquídeas 🌸 e corações ❤️ e chegue na bandeira 🏁. Cuidado com os buracos sinalizados!</div>
-<div class="hud"><div>Fase<br><span id="hudFase">1</span></div><div>Pontos<br><span id="hudPontos">0</span></div><div>Vidas<br><span id="hudVidas">❤️❤️❤️</span></div><div>Tempo<br><span id="hudTempo">0</span>s</div></div>
-<canvas id="telaJogo" width="720" height="405" aria-label="Jogo de plataforma da Adriana"></canvas>
-<div class="controlesPlat">
-<button id="btnEsq" aria-label="Andar para esquerda">◀</button>
-<button id="btnDir" aria-label="Andar para direita">▶</button>
-<button id="btnPular" class="pular" aria-label="Pular">⬆ PULAR</button>
+<section id="jogo"><h2>🌸 Jogo da Adriana — Cuidando das Orquídeas</h2>
+<div class="fala" id="falaJogo">Oi, eu sou a Adriana! Toque numa orquídea, veja o que ela pede no balãozinho e use a ferramenta certa: regar 💧, sol ☀️, podar ✂️ ou adubar 🌱. Cuidando direitinho ela floresce 🌸</div>
+<div class="hud"><div>Fase<br><span id="hudFase">1 · Jardim</span></div><div>Pontos<br><span id="hudPontos">0</span></div><div>Flores<br><span id="hudVidas">0/4</span></div><div>Tempo<br><span id="hudTempo">0</span>s</div></div>
+<canvas id="telaJogo" width="720" height="405" aria-label="Jogo cuidando das orquídeas"></canvas>
+<div class="controlesPlat" style="grid-template-columns:1fr 1fr">
+<button onclick="ferramenta('regar')" style="background:linear-gradient(135deg,#0091ea,#00b0ff)">💧 REGAR</button>
+<button onclick="ferramenta('sol')" style="background:linear-gradient(135deg,#ff9100,#ffc400);color:#4e2600">☀️ SOL</button>
+<button onclick="ferramenta('podar')" style="background:linear-gradient(135deg,#00a86b,#00c853)">✂️ PODAR</button>
+<button onclick="ferramenta('adubar')" style="background:linear-gradient(135deg,#8b1e9e,#ff2e93)">🌱 ADUBAR</button>
 </div>
 <div class="row" style="margin-top:10px"><button class="btn gold" id="btnJogo" onclick="iniciarJogo()">▶ Começar</button><button class="btn light" onclick="pausarJogo()">⏸ Pausar</button><button class="btn light" onclick="reiniciarJogo()">↻ Reiniciar</button></div>
-<div class="card" style="margin-top:14px"><h3>Como jogar</h3><p><b>Fase 1 — Hospital:</b> aprenda a andar e pular.<br><b>Fase 2 — Raiar:</b> mais germes e buracos.<br><b>Fase 3 — Jardim de Orquídeas:</b> chegue na bandeira final.<br>Pisar no germe: +50. Moeda: +10. Orquídea: +30. Coração: +1 vida. Bloco <b>?</b>: bata por baixo para ganhar prêmio. Controles não invertidos: ◀ esquerda, ▶ direita.</p></div>
+<div class="card" style="margin-top:14px"><h3>Como jogar</h3><p>Toque numa orquídea do jardim. O balão mostra o cuidado que ela precisa agora. Acerte a ferramenta e a barrinha de saúde enche; quando completar, ela <b>floresce 🌸</b>. Faça todas florescerem para passar de fase: <b>1 Jardim da Manhã, 2 Jardim da Tarde, 3 Jardim das Orquídeas Premium</b>. Ferramenta errada não machuca a planta, só não avança.</p></div>
 </section>
 
 <nav>
@@ -186,244 +187,116 @@ listarAgenda();listarNotas();
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('Use o menu do navegador: Instalar aplicativo ou Adicionar à tela inicial.')};
 
-// Jogo de plataforma da Adriana (tipo Vigilante/Mario)
+
+// Jogo da Adriana cuidando das orquídeas (realista)
 const tela=document.getElementById('telaJogo'),ctx=tela.getContext('2d');
-const imgAdriana=new Image();imgAdriana.src='sprite-adriana.png?v=5';
+const imgAdriana=new Image();imgAdriana.src='sprite-adriana-realista.png?v=6';
+const fundoJardim=new Image();fundoJardim.src='fundo-jardim.jpg?v=6';fundoJardim.onload=()=>desenhar();
 let audioCtx=null;
-function som(freq,dur,tipo='square',vol=.08){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=tipo;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
-function somMoeda(){som(990,.09,'square',.06);setTimeout(()=>som(1320,.14,'square',.06),70)}
-const FASES=[
- {nome:'Hospital',ceu:['#8ee7ff','#ffe4f3'],chao:'#00a86b',terra:'#7b2d68',placa:'🏥 HOSPITAL',largura:2300,
-  buracos:[[620,110],[1250,120],[1800,110]],
-  plataformas:[[330,250,150],[820,240,150],[1080,190,140],[1480,240,160],[1980,230,150]],
-  blocos:[[470,210],[1120,140],[1640,200]],
-  germes:[760,1400,2020]},
- {nome:'Raiar',ceu:['#ffd166','#ff9ed2'],chao:'#8b1e9e',terra:'#35142d',placa:'🌸 RAIAR',largura:2600,
-  buracos:[[560,120],[1120,130],[1680,130],[2180,120]],
-  plataformas:[[300,245,140],[760,225,150],[980,175,130],[1400,235,150],[1880,220,150],[2320,235,140]],
-  blocos:[[430,200],[1010,125],[1540,190],[2050,180]],
-  germes:[680,950,1500,1980,2380]},
- {nome:'Jardim de Orquídeas',ceu:['#b9ffb9','#ffe4f3'],chao:'#ff2e93',terra:'#5b2150',placa:'🌺 JARDIM DE ORQUÍDEAS',largura:2900,
-  buracos:[[540,130],[1080,140],[1620,140],[2160,140],[2560,120]],
-  plataformas:[[280,240,140],[730,220,150],[930,165,130],[1330,230,150],[1830,215,150],[2320,225,150]],
-  blocos:[[410,195],[960,115],[1470,185],[1980,175],[2440,190]],
-  germes:[650,900,1450,1950,2400,2680]}
-];
-let jogo=null,teclas={esq:false,dir:false},raf=null,ultimoTs=0;
-function montarFase(n){
- const f=FASES[n-1];
- let itens=[];
- for(let x=220;x<f.largura-220;x+=170){
-   if(f.buracos.some(b=>x>b[0]-30&&x<b[0]+b[1]+30))continue;
-   itens.push({x:x,y:292,tipo:(x/170)%3===0?'orquidea':'moeda',pego:false,base:292});
- }
- f.plataformas.forEach((pl,i)=>{itens.push({x:pl[0]+pl[2]/2-14,y:pl[1]-42,tipo:i%2?'coracao':'orquidea',pego:false,base:pl[1]-42})});
- return {f, itens,
-  blocos:f.blocos.map(b=>({x:b[0],y:b[1],usado:false})),
-  germes:f.germes.map((x,i)=>({x,dir:i%2?1:-1,vivo:true,min:x-90,max:x+90})),
-  bandeiraX:f.largura-150};
+function som(freq,dur,tipo='sine',vol=.08){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=tipo;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+const FERR={regar:['💧','Regar'],sol:['☀️','Sol'],podar:['✂️','Podar'],adubar:['🌱','Adubar']};
+const NOMES_FASE=['Jardim da Manhã','Jardim da Tarde','Jardim das Orquídeas Premium'];
+let jogo=null,raf=null,ultimoTs=0;
+function montarPlantas(fase){
+ const n=3+fase, xs=[]; for(let i=0;i<n;i++)xs.push(150+i*(470/(n-1||1)));
+ const cores=['#ff2e93','#b388ff','#ffffff','#ff8a65','#f48fb1','#ce93d8'];
+ return xs.map((x,i)=>{let seq=[],pool=['regar','sol','podar','adubar'];
+   for(let k=0;k<2+fase;k++){let f=pool[Math.floor(Math.random()*4)];if(seq[seq.length-1]===f)f=pool[(pool.indexOf(f)+1)%4];seq.push(f)}
+   return {x,seq,passo:0,cor:cores[i%cores.length],floresceu:false,brilho:0}});
 }
-function novoJogo(){return {ativo:false,pausado:false,fase:1,pontos:0,vidas:3,tempo:0,acumTempo:0,
- x:60,y:228,vx:0,vy:0,dir:1,noChao:true,coyote:.15,bufferPulo:0,invuln:0,passo:0,camera:0,mundo:montarFase(1),venceu:false}}
+function novoJogo(){return {ativo:false,pausado:false,fase:1,pontos:0,tempo:0,plantas:montarPlantas(1),sel:0,avatarX:70,alvoX:70,efeito:null,venceu:false}}
 jogo=novoJogo();
-function hudJogo(){hudFase.textContent=jogo.fase+' · '+jogo.mundo.f.nome;hudPontos.textContent=jogo.pontos;hudTempo.textContent=Math.floor(jogo.tempo);hudVidas.textContent='❤️'.repeat(Math.max(0,jogo.vidas))||'💔'}
+function hudJogo(){hudFase.textContent=jogo.fase+' · '+NOMES_FASE[jogo.fase-1];hudPontos.textContent=jogo.pontos;hudTempo.textContent=Math.floor(jogo.tempo);hudVidas.textContent=jogo.plantas.filter(p=>p.floresceu).length+'/'+jogo.plantas.length}
 function fala(t){falaJogo.textContent=t}
-function superficies(){
- const f=jogo.mundo.f;let sup=[];let ini=0;
- [...f.buracos].sort((a,b)=>a[0]-b[0]).forEach(b=>{sup.push({x:ini,y:340,w:b[0]-ini});ini=b[0]+b[1]});
- sup.push({x:ini,y:340,w:f.largura-ini});
- f.plataformas.forEach(pl=>sup.push({x:pl[0],y:pl[1],w:pl[2]}));
- jogo.mundo.blocos.forEach(b=>sup.push({x:b.x,y:b.y,w:44}));
- return sup;
-}
-function iniciarJogo(){
- if(jogo.venceu||jogo.vidas<=0){jogo=novoJogo()}
- jogo.ativo=true;jogo.pausado=false;btnJogo.textContent='▶ Jogando';
- fala('Fase '+jogo.fase+' — '+jogo.mundo.f.nome+'! Ande com ◀ ▶, pule e chegue na bandeira 🏁');
- som(660,.12);setTimeout(()=>som(880,.16),110);
- if(!raf){ultimoTs=performance.now();raf=requestAnimationFrame(loop)}
- hudJogo();
-}
-function pausarJogo(){if(!jogo.ativo)return;jogo.pausado=!jogo.pausado;btnJogo.textContent=jogo.pausado?'▶ Continuar':'▶ Jogando';fala(jogo.pausado?'Jogo pausado 🌸':'Voltamos!')}
-function reiniciarJogo(){jogo=novoJogo();btnJogo.textContent='▶ Começar';fala('Oi, eu sou a Adriana! Aperte Começar e vamos atravessar o hospital, a Raiar e o jardim de orquídeas 🌸');hudJogo();desenhar()}
-function pular(){if(jogo.pausado)return;if(!jogo.ativo)iniciarJogo();jogo.bufferPulo=.22;if(jogo.noChao||jogo.coyote>0){jogo.vy=-740;jogo.noChao=false;jogo.coyote=0;jogo.bufferPulo=0;som(520,.18,'square',.09);fala('Pulou! ⬆🌸')}}
-function perderVida(motivo){
- jogo.vidas--;som(180,.35,'sawtooth',.09);hudJogo();
- if(jogo.vidas<=0){jogo.ativo=false;btnJogo.textContent='↻ Jogar de novo';fala('Fim de jogo. Você fez '+jogo.pontos+' pontos. Aperte Jogar de novo, Adriana!');return}
- fala(motivo+' Restam '+jogo.vidas+' vida(s).');
- jogo.x=Math.max(60,jogo.x-160);jogo.y=200;jogo.vx=0;jogo.vy=0;jogo.invuln=2;
+function pedir(){let pl=jogo.plantas[jogo.sel];if(!pl||pl.floresceu)return;
+ fala('A orquídea '+(jogo.sel+1)+' está pedindo: '+FERR[pl.seq[pl.passo]][0]+' '+FERR[pl.seq[pl.passo]][1]+' ('+(pl.passo+1)+' de '+pl.seq.length+')')}
+function iniciarJogo(){if(jogo.venceu)jogo=novoJogo();jogo.ativo=true;jogo.pausado=false;btnJogo.textContent='▶ Jogando';pedir();som(880,.15);
+ if(!raf){ultimoTs=performance.now();raf=requestAnimationFrame(loop)}hudJogo()}
+function pausarJogo(){if(!jogo.ativo)return;jogo.pausado=!jogo.pausado;btnJogo.textContent=jogo.pausado?'▶ Continuar':'▶ Jogando';fala(jogo.pausado?'Jogo pausado 🌸':'Voltamos a cuidar das orquídeas!')}
+function reiniciarJogo(){jogo=novoJogo();btnJogo.textContent='▶ Começar';fala('Oi, eu sou a Adriana! Aperte Começar e vamos cuidar das orquídeas: regar 💧, sol ☀️, podar ✂️, adubar 🌱 e florescer 🌸');hudJogo();desenhar()}
+function selecionar(i){jogo.sel=i;jogo.alvoX=Math.max(45,jogo.plantas[i].x-95);if(jogo.ativo)pedir();desenhar()}
+function ferramenta(tipo){
+ if(!jogo.ativo)iniciarJogo(); if(jogo.pausado)return;
+ let pl=jogo.plantas[jogo.sel];
+ if(pl.floresceu){let prox=jogo.plantas.findIndex(p=>!p.floresceu);if(prox>=0)selecionar(prox);return}
+ jogo.efeito={tipo,x:pl.x,t:1};
+ if(tipo===pl.seq[pl.passo]){
+   pl.passo++;jogo.pontos+=20;som(tipo==='regar'?600:tipo==='sol'?990:tipo==='podar'?500:750,.2);
+   if(pl.passo>=pl.seq.length){pl.floresceu=true;pl.brilho=1;jogo.pontos+=80;som(1175,.3);setTimeout(()=>som(1568,.35),150);
+     fala('🌸 A orquídea '+(jogo.sel+1)+' floresceu! +100 pontos no cuidado completo.');
+     if(jogo.plantas.every(p=>p.floresceu)){setTimeout(proximaFase,900)}
+     else setTimeout(()=>{let prox=jogo.plantas.findIndex(p=>!p.floresceu);if(prox>=0)selecionar(prox)},900);
+   } else fala(FERR[tipo][0]+' Isso! +20. Agora ela pede: '+FERR[pl.seq[pl.passo]][0]+' '+FERR[pl.seq[pl.passo]][1]);
+ } else {som(220,.18,'square',.05);fala('Essa não é agora 🌿 Ela está pedindo: '+FERR[pl.seq[pl.passo]][0]+' '+FERR[pl.seq[pl.passo]][1])}
+ hudJogo();desenhar();
 }
 function proximaFase(){
- som(1124,.15);setTimeout(()=>som(988,.15),140);setTimeout(()=>som(1319,.3),280);
- if(jogo.fase>=3){jogo.ativo=false;jogo.venceu=true;btnJogo.textContent='🏆 Você venceu!';fala('Parabéns, Adriana! Você venceu as 3 fases com '+jogo.pontos+' pontos em '+Math.floor(jogo.tempo)+' segundos 🌸🏆');hudJogo();return}
- jogo.fase++;jogo.pontos+=200;jogo.vidas=Math.min(5,jogo.vidas+1);
- jogo.mundo=montarFase(jogo.fase);jogo.x=60;jogo.y=228;jogo.noChao=true;jogo.vx=0;jogo.vy=0;jogo.camera=0;jogo.invuln=1;
- fala('Fase completa! +200 pontos e +1 vida. Agora: '+jogo.mundo.f.nome+' 🌸');hudJogo();
+ if(jogo.fase>=3){jogo.ativo=false;jogo.venceu=true;btnJogo.textContent='🏆 Você venceu!';fala('Parabéns, Adriana! Todas as orquídeas floresceram 🌸🏆 '+jogo.pontos+' pontos em '+Math.floor(jogo.tempo)+' segundos.');hudJogo();return}
+ jogo.fase++;jogo.pontos+=150;jogo.plantas=montarPlantas(jogo.fase);jogo.sel=0;jogo.alvoX=55;
+ fala('Fase completa! +150 🌸 Agora: '+NOMES_FASE[jogo.fase-1]+'. ');setTimeout(pedir,600);hudJogo();desenhar();
 }
-function atualizar(dt){
- if(!jogo.ativo||jogo.pausado)return;
- jogo.tempo+=dt;if(jogo.invuln>0)jogo.invuln-=dt;if(jogo.coyote>0)jogo.coyote-=dt;if(jogo.bufferPulo>0)jogo.bufferPulo-=dt;
- const acel=2400,maxv=265;
- if(teclas.esq){jogo.vx-=acel*dt;jogo.dir=-1}
- if(teclas.dir){jogo.vx+=acel*dt;jogo.dir=1}
- if(!teclas.esq&&!teclas.dir)jogo.vx*=Math.pow(.0001,dt);
- jogo.vx=Math.max(-maxv,Math.min(maxv,jogo.vx));
- if(Math.abs(jogo.vx)<4&&!teclas.esq&&!teclas.dir)jogo.vx=0;
- let antesY=jogo.y,antesVy=jogo.vy;
- jogo.x+=jogo.vx*dt;
- jogo.vy+=1700*dt;jogo.y+=jogo.vy*dt;
- if(jogo.noChao&&Math.abs(jogo.vx)>20)jogo.passo+=dt*Math.abs(jogo.vx)/22;
- jogo.x=Math.max(8,Math.min(jogo.mundo.f.largura-52,jogo.x));
- // colisão com superfícies (pouso) e blocos ? por baixo
- let estavaNoChao=jogo.noChao;jogo.noChao=false;
- for(const s of superficies()){
-   const sobreX=jogo.x+38>s.x&&jogo.x+6<s.x+s.w;
-   if(sobreX&&antesVy>=0&&antesY+112<=s.y+10&&jogo.y+112>=s.y){jogo.y=s.y-112;jogo.vy=0;jogo.noChao=true}
+tela.addEventListener('pointerdown',e=>{
+ const r=tela.getBoundingClientRect(),x=(e.clientX-r.left)*720/r.width;
+ let melhor=0,dist=1e9;jogo.plantas.forEach((pl,i)=>{let d=Math.abs(pl.x-x);if(d<dist){dist=d;melhor=i}});
+ selecionar(melhor);
+});
+function desenharPlanta(pl,i,t){
+ const x=pl.x,base=372,saude=pl.floresceu?1:pl.passo/pl.seq.length;
+ // vaso
+ ctx.fillStyle='#a0522d';ctx.beginPath();ctx.moveTo(x-34,base-52);ctx.lineTo(x+34,base-52);ctx.lineTo(x+25,base);ctx.lineTo(x-25,base);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#c96f3b';ctx.fillRect(x-38,base-62,76,14);
+ // folhas
+ ctx.fillStyle='#1e8e4f';
+ for(let k=-2;k<=2;k++){ctx.save();ctx.translate(x,base-58);ctx.rotate(k*.42);ctx.beginPath();ctx.ellipse(0,-34-Math.abs(k)*-4,11,38,0,0,7);ctx.fill();ctx.restore()}
+ // caule e flores/botões
+ ctx.strokeStyle='#2e7d32';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,base-58);ctx.quadraticCurveTo(x+8,base-130,x+2,base-168);ctx.stroke();
+ const nFlores=pl.floresceu?5:Math.floor(saude*3);
+ for(let k=0;k<5;k++){let fx=x+2+Math.sin(k*1.7)*22,fy=base-168+k*17;
+   if(k<nFlores){ctx.font='30px serif';ctx.fillText('🌸',fx-15,fy+10)}
+   else{ctx.fillStyle=pl.cor;ctx.beginPath();ctx.ellipse(fx,fy,7,11,0,0,7);ctx.fill()}}
+ if(pl.brilho>0){ctx.font='26px serif';for(let k=0;k<6;k++)ctx.fillText('✨',x-45+k*18,base-190+Math.sin(t*6+k)*8)}
+ // seleção + balão pedido
+ if(i===jogo.sel&&!pl.floresceu){
+   ctx.strokeStyle='#ffe45e';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(x-52,base-205,104,212,18);ctx.stroke();
+   ctx.fillStyle='#ffffffee';ctx.strokeStyle='#ff2e93';ctx.lineWidth=3;
+   ctx.beginPath();ctx.roundRect(x-46,56,92,46,16);ctx.fill();ctx.stroke();
+   ctx.font='30px serif';ctx.textAlign='center';ctx.fillText(FERR[pl.seq[pl.passo]][0],x,90);ctx.textAlign='left';
  }
- for(const b of jogo.mundo.blocos){
-   const sobX=jogo.x+36>b.x&&jogo.x+8<b.x+44;
-   if(sobX&&antesVy<0&&antesY>=b.y+40&&jogo.y<b.y+44){
-     jogo.y=b.y+44;jogo.vy=60;
-     if(!b.usado){b.usado=true;if(jogo.vidas<5&&Math.random()<.5){jogo.vidas++;fala('Bloco ? deu +1 vida ❤️')}else{jogo.pontos+=100;fala('Bloco ? deu +100 pontos ⭐')}somMoeda();hudJogo()}
-     else som(220,.08);
-   }
- }
- if(jogo.noChao)jogo.coyote=.16;if(jogo.bufferPulo>0&&jogo.noChao){jogo.vy=-740;jogo.noChao=false;jogo.bufferPulo=0;som(520,.18,'square',.09)}
- if(jogo.y>430){perderVida('Caiu no buraco! 🕳️');return}
- // itens
- for(const it of jogo.mundo.itens){
-   if(it.pego)continue;
-   if(Math.abs((jogo.x+22)-(it.x+14))<42&&Math.abs((jogo.y+38)-(it.y+14))<58){
-     it.pego=true;
-     if(it.tipo==='moeda'){jogo.pontos+=10;somMoeda()}
-     else if(it.tipo==='orquidea'){jogo.pontos+=30;som(1175,.16,'sine',.09);fala('Orquídea linda! +30 🌸')}
-     else{jogo.vidas=Math.min(5,jogo.vidas+1);som(880,.25,'sine',.09);fala('Coração! +1 vida ❤️')}
-     hudJogo();
-   }
- }
- // germes
- for(const g of jogo.mundo.germes){
-   if(!g.vivo)continue;
-   g.x+=g.dir*(55+jogo.fase*14)*dt;
-   if(g.x<g.min){g.x=g.min;g.dir=1}if(g.x>g.max){g.x=g.max;g.dir=-1}
-   const gy=340-40;
-   if(Math.abs((jogo.x+22)-(g.x+20))<40&&jogo.y+112>gy+6&&jogo.y<gy+40){
-     if(jogo.vy>120&&antesY+112<=gy+22){g.vivo=false;jogo.pontos+=50;jogo.vy=-540;som(740,.18,'square',.08);fala('Pisou no germe! +50 🦠');hudJogo()}
-     else if(jogo.invuln<=0){perderVida('Um germe te pegou! 🦠');return}
-   }
- }
- if(jogo.x+44>=jogo.mundo.bandeiraX){proximaFase();return}
- jogo.camera=Math.max(0,Math.min(jogo.mundo.f.largura-720,jogo.x-300));
- hudJogo();
+ // barra saúde
+ ctx.fillStyle='#0006';ctx.beginPath();ctx.roundRect(x-38,base+8,76,10,5);ctx.fill();
+ ctx.fillStyle=pl.floresceu?'#ff2e93':'#00c853';ctx.beginPath();ctx.roundRect(x-38,base+8,76*Math.max(.06,saude),10,5);ctx.fill();
 }
 function desenhar(){
- const f=jogo.mundo.f,cam=jogo.camera;
- let grad=ctx.createLinearGradient(0,0,0,405);grad.addColorStop(0,f.ceu[0]);grad.addColorStop(1,f.ceu[1]);
- ctx.fillStyle=grad;ctx.fillRect(0,0,720,405);
- // nuvens/flores fundo
- ctx.font='34px serif';
- for(let i=0;i<8;i++){let x=((i*260-cam*.35)%1500+1500)%1500-200;ctx.fillText(i%2?'🌸':'☁️',x,52+(i%3)*34)}
- // placa da fase
- ctx.fillStyle='#fff';ctx.strokeStyle='#ff2e93';ctx.lineWidth=4;
- let px=90-cam;if(px>-320&&px<760){ctx.beginPath();ctx.roundRect(px,86,300,52,16);ctx.fill();ctx.stroke();ctx.fillStyle='#5b2150';ctx.font='900 25px system-ui';ctx.textAlign='center';ctx.fillText(f.placa,px+150,121);ctx.textAlign='left'}
- // chão com buracos
- let ini=0;const trechos=[];
- [...f.buracos].sort((a,b)=>a[0]-b[0]).forEach(b=>{trechos.push([ini,b[0]]);ini=b[0]+b[1]});
- trechos.push([ini,f.largura]);
- for(const t of trechos){
-   let x=t[0]-cam,w=t[1]-t[0];if(x+w<0||x>720)continue;
-   ctx.fillStyle=f.terra;ctx.fillRect(x,340,w,65);
-   ctx.fillStyle=f.chao;ctx.fillRect(x,340,w,18);
-   ctx.font='20px serif';
-   for(let fx=Math.max(t[0],Math.floor(cam/90)*90);fx<t[1];fx+=90)ctx.fillText('🌷',fx-cam+8,338);
- }
- // avisos de buraco
- for(const b of f.buracos){
-   let x=b[0]-cam;if(x<-180||x>760)continue;
-   ctx.fillStyle='#ffe45e';ctx.strokeStyle='#b8860b';ctx.lineWidth=3;
-   ctx.beginPath();ctx.roundRect(x-112,262,86,44,10);ctx.fill();ctx.stroke();
-   ctx.fillStyle='#7a1000';ctx.font='900 17px system-ui';ctx.textAlign='center';
-   ctx.fillText('⚠ BURACO',x-35,290);ctx.textAlign='left';
-   ctx.fillStyle='#5b2150';ctx.fillRect(x-40,306,8,34);
- }
- // plataformas
- for(const pl of f.plataformas){
-   let x=pl[0]-cam;if(x+pl[2]<0||x>720)continue;
-   ctx.fillStyle='#8b1e9e';ctx.beginPath();ctx.roundRect(x,pl[1],pl[2],20,10);ctx.fill();
-   ctx.fillStyle='#ffe45e';ctx.fillRect(x,pl[1],pl[2],6);
- }
- // blocos ?
- for(const b of jogo.mundo.blocos){
-   let x=b.x-cam;if(x<-60||x>740)continue;
-   ctx.fillStyle=b.usado?'#b9a7b5':'#f6c453';ctx.strokeStyle='#b8860b';ctx.lineWidth=3;
-   ctx.beginPath();ctx.roundRect(x,b.y,44,44,9);ctx.fill();ctx.stroke();
-   ctx.fillStyle='#5b2150';ctx.font='900 30px system-ui';ctx.textAlign='center';ctx.fillText(b.usado?'·':'?',x+22,b.y+33);ctx.textAlign='left';
- }
- // itens
  const t=performance.now()/1000;
- for(const it of jogo.mundo.itens){
-   if(it.pego)continue;let x=it.x-cam;if(x<-50||x>740)continue;
-   let y=it.base+Math.sin(t*4+it.x)*4;
-   if(it.tipo==='moeda'){ctx.fillStyle='#ffe45e';ctx.strokeStyle='#b8860b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x+14,y+14,13,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#b8860b';ctx.font='900 15px system-ui';ctx.textAlign='center';ctx.fillText('$',x+14,y+20);ctx.textAlign='left'}
-   else{ctx.font='30px serif';ctx.fillText(it.tipo==='orquidea'?'🌸':'❤️',x,y+28)}
- }
- // germes
- for(const g of jogo.mundo.germes){
-   if(!g.vivo)continue;let x=g.x-cam;if(x<-60||x>740)continue;
-   let pulo=Math.abs(Math.sin(t*6+g.x))*-5;
-   ctx.font='42px serif';ctx.fillText('🦠',x,340+pulo);
- }
- // bandeira
- let bx=jogo.mundo.bandeiraX-cam;
- if(bx>-80&&bx<760){
-   ctx.fillStyle='#35142d';ctx.fillRect(bx,190,7,150);
-   ctx.fillStyle='#00a86b';ctx.beginPath();ctx.moveTo(bx+7,192);ctx.lineTo(bx+72,214);ctx.lineTo(bx+7,238);ctx.closePath();ctx.fill();
-   ctx.font='26px serif';ctx.fillText('🌸',bx+16,226);
-   ctx.fillStyle='#5b2150';ctx.font='900 18px system-ui';ctx.fillText('CHEGADA',bx-28,182);
- }
- desenharAdriana(cam);
+ if(fundoJardim.complete&&fundoJardim.naturalWidth)ctx.drawImage(fundoJardim,0,0,720,405);
+ else{let g=ctx.createLinearGradient(0,0,0,405);g.addColorStop(0,'#b9ffb9');g.addColorStop(1,'#ffe4f3');ctx.fillStyle=g;ctx.fillRect(0,0,720,405)}
+ ctx.fillStyle='#ffffff22';ctx.fillRect(0,0,720,405);
+ ctx.fillStyle='#00000033';ctx.fillRect(0,372,720,33);
+ // placa
+ ctx.fillStyle='#ffffffe6';ctx.strokeStyle='#ff2e93';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(196,10,328,42,14);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#5b2150';ctx.font='900 21px system-ui';ctx.textAlign='center';ctx.fillText('🌸 '+NOMES_FASE[jogo.fase-1],360,38);ctx.textAlign='left';
+ jogo.plantas.forEach((pl,i)=>desenharPlanta(pl,i,t));
+ // efeito ferramenta
+ if(jogo.efeito&&jogo.efeito.t>0){let e=jogo.efeito;ctx.font='44px serif';
+   for(let k=0;k<5;k++)ctx.fillText(FERR[e.tipo][0],e.x-50+k*24,150+((t*160+k*37)%120));}
+ // Adriana realista andando até a planta
+ const andando=Math.abs(jogo.alvoX-jogo.avatarX)>4;
+ const frame=!jogo.ativo?0:andando?(Math.floor(t*5)%2)+1:0;
+ const recortes=[[92,80,293,906],[472,86,351,910],[899,35,444,961],[1344,46,427,821]];
+ const r=recortes[frame],altura=238,largura=altura*r[2]/r[3];
+ ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(jogo.avatarX+30,380,36,8,0,0,7);ctx.fill();
+ if(imgAdriana.complete&&imgAdriana.naturalWidth)ctx.drawImage(imgAdriana,r[0],r[1],r[2],r[3],jogo.avatarX,382-altura,largura,altura);
  if(jogo.pausado){ctx.fillStyle='#0008';ctx.fillRect(0,0,720,405);ctx.fillStyle='#fff';ctx.font='900 44px system-ui';ctx.textAlign='center';ctx.fillText('⏸ PAUSADO',360,215);ctx.textAlign='left'}
-}
-function desenharAdriana(cam){
- if(jogo.invuln>0&&Math.floor(performance.now()/120)%2===0&&jogo.ativo)return;
- const x=jogo.x-cam,y=jogo.y;
- ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(x+24,342,30,7,0,0,7);ctx.fill();
- const andando=jogo.noChao&&Math.abs(jogo.vx)>25;
- let frame=0;
- if(!jogo.noChao)frame=3;else if(andando)frame=(Math.floor(jogo.passo)%2)+1;
- const recortes=[[42,92,205,878],[330,92,360,872],[732,80,380,878],[1132,42,335,878]];
- const r=recortes[frame];
- const altura=168,largura=altura*r[2]/r[3];
- ctx.save();
- ctx.translate(x+24,y+112);
- ctx.scale(jogo.dir,1);
- if(imgAdriana.complete&&imgAdriana.naturalWidth)ctx.drawImage(imgAdriana,r[0],r[1],r[2],r[3],-largura/2,-altura,largura,altura);
- ctx.restore();
 }
 function loop(ts){
  let dt=Math.min(.033,(ts-ultimoTs)/1000||0);ultimoTs=ts;
- atualizar(dt);desenhar();
+ if(jogo.ativo&&!jogo.pausado){jogo.tempo+=dt;hudTempo.textContent=Math.floor(jogo.tempo);
+   jogo.avatarX+=(jogo.alvoX-jogo.avatarX)*Math.min(1,dt*4);
+   if(jogo.efeito)jogo.efeito.t-=dt;
+   jogo.plantas.forEach(p=>{if(p.brilho>0)p.brilho-=dt*.4});
+   desenhar()}
  raf=requestAnimationFrame(loop);
 }
-function segurar(id,prop){
- const el=document.getElementById(id);
- const liga=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}teclas[prop]=true;if(!jogo.ativo)iniciarJogo()};
- const desliga=e=>{e.preventDefault();teclas[prop]=false};
- el.addEventListener('pointerdown',liga);el.addEventListener('touchstart',liga,{passive:false});el.addEventListener('touchend',desliga,{passive:false});el.addEventListener('mousedown',liga);el.addEventListener('mouseup',desliga);el.addEventListener('pointerup',desliga);
- el.addEventListener('pointercancel',desliga);
- el.addEventListener('contextmenu',e=>e.preventDefault());
-}
-segurar('btnEsq','esq');segurar('btnDir','dir');
-const btnP=document.getElementById('btnPular');const apertaPular=e=>{e.preventDefault();pular()};btnP.addEventListener('pointerdown',apertaPular);btnP.addEventListener('touchstart',apertaPular,{passive:false});btnP.addEventListener('mousedown',apertaPular);btnP.addEventListener('click',apertaPular);
-addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft')teclas.esq=true;
- if(e.key==='ArrowRight')teclas.dir=true;
- if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();if(!jogo.ativo)iniciarJogo();pular()}
-});
-addEventListener('keyup',e=>{
- if(e.key==='ArrowLeft')teclas.esq=false;
- if(e.key==='ArrowRight')teclas.dir=false;
-});
 imgAdriana.onload=desenhar;
 hudJogo();desenhar();
 
